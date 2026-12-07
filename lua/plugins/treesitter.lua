@@ -24,6 +24,21 @@ local function config()
 	-- This command runs asynchronously. auto_install (above) also grabs parsers
 	-- on-demand when you open a filetype, but installing the core set up front
 	-- means highlighting/outline work the first time you open these.
+	-- Building parsers needs the tree-sitter CLI and a C compiler. Without them
+	-- every parser fails separately (a wall of hit-enter errors), so warn once.
+	local cc = vim.env.CC and vim.split(vim.env.CC, " ")[1]
+	local missing = vim.tbl_filter(function(bin)
+		return vim.fn.executable(bin) == 0
+	end, { "tree-sitter", cc or "cc" })
+	if #missing > 0 then
+		vim.schedule(function()
+			vim.notify(
+				"nvim-treesitter: skipping parser install, missing: " .. table.concat(missing, ", "),
+				vim.log.levels.WARN
+			)
+		end)
+		return
+	end
 	require("nvim-treesitter").install({
 		-- editor internals
 		"lua", "vim", "vimdoc", "query",

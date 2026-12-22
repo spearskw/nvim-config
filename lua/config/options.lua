@@ -38,4 +38,4 @@ vim.opt.foldmethod = "expr"
 vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 vim.opt.foldtext = "" -- keep the folded line's real syntax highlighting (nvim 0.10+)
 vim.opt.foldlevelstart = 99 -- open every file fully expanded; you fold on demand
-vim.opt.fillchars:append({ fold = " " }) -- no trailing ····· dots on a folded line
+vim.opt.fillchars:append({ fold = " ", eob = " " }) -- no trailing ····· dots on a folded line, no ~ past end of file
